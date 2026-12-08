@@ -17,3 +17,21 @@ m        = 1/(1 + φ − ψ)
 ```
 
 기준일 2026-11-18. 분석 도구이며 투자 권유가 아닙니다.
+
+## 재사용: `skills/cycle-dcf-modeling`
+
+이 계산기를 만들며 정한 방법론·작성 스타일·분포도를 다른 작업에서도 쓸 수 있게 스킬 형태로 묶었습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `SKILL.md` | 모델 구조, 작업 순서, 시나리오 규칙, 재귀적 모델 발동, 계산 과정 표시 형식 |
+| `references/writing-style.md` | 답변·문서 작성 스타일 |
+| `references/distribution-chart.md` | 시나리오 분포도 사양 |
+| `templates/dcf-distribution.html` | 분포도 단독 컴포넌트 (`data` JSON만 바꿔 사용) |
+| `scripts/cycle_dcf.py` | 계산 엔진. `python cycle_dcf.py config.json` (설정 형식은 `index.html`의 config 블록과 동일) |
+
+**쓰는 법**
+
+- Claude Code: 폴더를 `~/.claude/skills/cycle-dcf-modeling/`(모든 프로젝트) 또는 프로젝트의 `.claude/skills/`에 복사합니다.
+- claude.ai: 폴더를 zip으로 묶어 설정 → 기능 → 스킬에서 업로드합니다.
+- 다른 대화에서 이 저장소 주소를 주고 "cycle-dcf-modeling 스킬대로 해줘"라고 해도 됩니다.

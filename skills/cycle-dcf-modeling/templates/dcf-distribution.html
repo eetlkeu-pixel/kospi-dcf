@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCF 시나리오 분포도</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 시나리오 분포도 단독 컴포넌트. DATA 블록만 바꿔 재사용한다. 사양: references/distribution-chart.md */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #121822; --ink-2: #4a5566; --muted: #7d8899; --line: #dde2ea;
+  --accent: #1d6b58; --accent-soft: #dcefe9; --up: #d63b3b; --down: #2a6fd6; --mid: #9aa3b0;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1218; --surface: #161b23; --ink: #e7ebf1; --ink-2: #aeb7c4; --muted: #727d8e; --line: #2a3240;
+  --accent: #4cb597; --accent-soft: #17352d; --up: #ef6464; --down: #5b93f0; --mid: #5d6674; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1218; --surface: #161b23; --ink: #e7ebf1; --ink-2: #aeb7c4; --muted: #727d8e; --line: #2a3240;
+  --accent: #4cb597; --accent-soft: #17352d; --up: #ef6464; --down: #5b93f0; --mid: #5d6674; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 12px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+h2 { margin: 0; font-size: 17px; }
+.small { font-size: 12.5px; color: var(--muted); }
+.chart-box { overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; min-width: 660px; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 14px; border-top: 2px solid var(--ink); }
+.sw.dash { border-top-style: dashed; border-color: var(--muted); }
+.sw.acc { border-color: var(--accent); border-top-width: 3px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-2); display: inline-block; }
+.ring { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink-2); display: inline-block; box-sizing: border-box; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.5; padding: 8px 10px; border-radius: 7px; max-width: 280px; }
+#tip b { font-family: var(--font-num); }
+</style>
+</head>
+<body>
+
+<!-- 데이터: 값은 모두 시가총액(조원). ratio = 기준 지수 ÷ 기준 시총으로 지수 환산. -->
+<script type="application/json" id="data">
+{
+  "title": "시나리오별 적정 코스피",
+  "ratio": 1.24124,
+  "current": 4262,
+  "base": 5494,
+  "selected": 7,
+  "scenarios": [
+    { "name": "공급 부족 2030년까지 연장", "p": 10, "fair": 6824, "trigger": 7157 },
+    { "name": "낙관: AI 수요 지속", "p": 10, "fair": 6525, "trigger": 6783 },
+    { "name": "베이스: 컨센서스 경로", "p": 20, "fair": 5494, "trigger": 5494 },
+    { "name": "2028 반도체 컨센 −20% 하향", "p": 15, "fair": 4810, "trigger": 4638 },
+    { "name": "금리 상승: 국고 10년 4.5%", "p": 10, "fair": 5117, "trigger": 5023 },
+    { "name": "비관: 2028 하반기 사이클 종료", "p": 15, "fair": 4137, "trigger": 3797 },
+    { "name": "신용위험 디그로싱 + 중국 역습", "p": 10, "fair": 3531, "trigger": 2911 },
+    { "name": "BNK: 2027 하반기 재고조정·2028 가격 폭락", "p": 10, "fair": 4096, "trigger": 3655 }
+  ]
+}
+</script>
+
+<div class="wrap">
+  <section class="card">
+    <div class="head"><h2 id="title"></h2><span class="small">단위: 지수 포인트 · 빨강은 현재보다 높음, 파랑은 낮음</span></div>
+    <div class="chart-box" id="chart"></div>
+    <div class="legend">
+      <span><i class="sw"></i>현재 지수</span>
+      <span><i class="sw dash"></i>베이스 모델</span>
+      <span><i class="sw acc"></i>확률가중 적정</span>
+      <span><i class="dot"></i>적정가 = DCF (원 크기 = 확률)</span>
+      <span><i class="ring"></i>재귀적 모델 발동 (현실성은 낮지만 시장이 이런 공포·환희에 빠져든다면?)</span>
+    </div>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+/**
+ * renderDistribution(el, d, onPick)
+ * d: { ratio, current, base, selected?, scenarios: [{ name, p, fair, trigger }] }  (값은 시가총액)
+ * onPick(i): 행 클릭 콜백 (선택)
+ */
+function renderDistribution(el, d, onPick) {
+  var nf = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 0 });
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var R = d.ratio, rows = d.scenarios;
+  var ps = rows.reduce(function (a, r) { return a + r.p; }, 0) || 1;
+  var w = rows.reduce(function (a, r) { return a + r.p * r.fair; }, 0) / ps;
+  var ix = function (v) { return nf.format(Math.round(v * R)); };
+  var pct = function (v) { var x = (v / d.current - 1) * 100; return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + "%"; };
+
+  var vals = [d.current, d.base, w];
+  rows.forEach(function (r) { vals.push(r.fair, r.trigger); });
+  vals = vals.map(function (v) { return v * R; });
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.06 || 200;
+  lo -= pad; hi += pad;
+  var raw = (hi - lo) / 6, p10 = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p10;
+  var step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p10;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+
+  var W = 860, L = 230, Rm = 24, T = 50, RH = 38, H = T + rows.length * RH + 30;
+  var xp = function (pt) { return L + (pt - lo) / (hi - lo) * (W - L - Rm); };
+  var x = function (v) { return xp(v * R); };
+  var maxP = Math.max.apply(null, rows.map(function (r) { return r.p; }).concat([1]));
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="시나리오별 적정가 분포">';
+  for (var v = lo; v <= hi + 1e-6; v += step) {
+    s += '<line x1="' + xp(v) + '" x2="' + xp(v) + '" y1="' + (T - 6) + '" y2="' + (H - 26) + '" stroke="var(--line)"/>';
+    s += '<text x="' + xp(v) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--font-num)">' + nf.format(v) + "</text>";
+  }
+  var refs = [
+    { v: d.current, label: "현재 " + ix(d.current), stroke: "var(--ink)", w: 2, dash: "", txt: "var(--ink)" },
+    { v: d.base, label: "베이스 " + ix(d.base), stroke: "var(--muted)", w: 1.5, dash: "5 4", txt: "var(--ink-2)" },
+    { v: w, label: "가중 " + ix(w), stroke: "var(--accent)", w: 3, dash: "", txt: "var(--accent)" }
+  ].sort(function (a, b) { return a.v - b.v; });
+  refs.forEach(function (rf) {
+    s += '<line x1="' + x(rf.v) + '" x2="' + x(rf.v) + '" y1="' + (T - 6) + '" y2="' + (H - 26) + '" stroke="' + rf.stroke + '" stroke-width="' + rf.w + '"' + (rf.dash ? ' stroke-dasharray="' + rf.dash + '"' : "") + "/>";
+  });
+  refs.forEach(function (rf, j) {
+    var a = x(rf.v) > W - 120 ? "end" : x(rf.v) < L + 60 ? "start" : "middle";
+    s += '<text x="' + x(rf.v) + '" y="' + (12 + j * 13) + '" text-anchor="' + a + '" font-size="11.5" font-weight="600" fill="' + rf.txt + '" font-family="var(--font-num)">' + rf.label + "</text>";
+  });
+  rows.forEach(function (r, i) {
+    var y = T + i * RH + RH / 2, sel = i === d.selected;
+    var col = r.fair > d.current ? "var(--up)" : r.fair < d.current ? "var(--down)" : "var(--mid)";
+    var name = r.name.length > 21 ? r.name.slice(0, 20) + "…" : r.name;
+    if (sel) s += '<rect x="0" y="' + (y - RH / 2 + 2) + '" width="' + W + '" height="' + (RH - 4) + '" rx="6" fill="var(--accent-soft)"/>';
+    s += '<text x="12" y="' + (y + 4) + '" font-size="12.5" fill="var(--ink)"' + (sel ? ' font-weight="700"' : "") + ">" + esc(name) + "</text>";
+    s += '<text x="' + (L - 12) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="var(--font-num)">' + nf.format(r.p) + "%</text>";
+    s += '<line x1="' + x(d.base) + '" x2="' + x(r.trigger) + '" y1="' + y + '" y2="' + y + '" stroke="' + col + '" stroke-opacity="0.35" stroke-width="2"/>';
+    s += '<circle cx="' + x(r.trigger) + '" cy="' + y + '" r="5" fill="var(--surface)" stroke="' + col + '" stroke-width="2"/>';
+    s += '<circle cx="' + x(r.fair) + '" cy="' + y + '" r="' + (5 + 6 * Math.sqrt(r.p / maxP)) + '" fill="' + col + '" stroke="var(--surface)" stroke-width="2"/>';
+    s += '<rect x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" fill="transparent" style="cursor:pointer" data-i="' + i + '"/>';
+  });
+  el.innerHTML = s + "</svg>";
+
+  var tip = document.getElementById("tip");
+  el.onpointermove = function (e) {
+    var i = e.target.getAttribute && e.target.getAttribute("data-i");
+    if (i == null || !tip) { if (tip) tip.hidden = true; return; }
+    var r = rows[+i];
+    tip.innerHTML = esc(r.name) + " · 확률 " + nf.format(r.p) + "%<br>적정가 (DCF) <b>" + ix(r.fair) + "</b> (" + nf.format(r.fair) + "조) " + pct(r.fair) + "<br>재귀 발동 <b>" + ix(r.trigger) + "</b> (" + nf.format(r.trigger) + "조)";
+    tip.hidden = false;
+    tip.style.left = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = (e.clientY + 14) + "px";
+  };
+  el.onpointerleave = function () { if (tip) tip.hidden = true; };
+  el.onclick = function (e) {
+    var i = e.target.getAttribute && e.target.getAttribute("data-i");
+    if (i != null && onPick) onPick(+i);
+  };
+}
+
+var DATA = JSON.parse(document.getElementById("data").textContent);
+document.getElementById("title").textContent = DATA.title;
+function draw() { renderDistribution(document.getElementById("chart"), DATA, function (i) { DATA.selected = i; draw(); }); }
+draw();
+</script>
+</body>
+</html>
