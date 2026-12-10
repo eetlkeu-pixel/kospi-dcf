@@ -22,7 +22,7 @@ m        = 1/(1 + φ − ψ)
 
 ## 분석 문서
 
-- [`analysis/finetuning-era/`](analysis/finetuning-era/): 파인튜닝 시대 가설 연역 검토 (개념도 4장, DCF 영향, 반증 조건)
+- [`analysis/finetuning-era/`](analysis/finetuning-era/): 파인튜닝 시대 가설 연역 검토 (개념도 6장, DCF 영향, 반증 조건, 12/10 의견 필터 업데이트)
 
 ## 재사용: `skills/cycle-dcf-modeling`
 
@@ -33,6 +33,7 @@ m        = 1/(1 + φ − ψ)
 | `SKILL.md` | 모델 구조, 작업 순서, 시나리오 규칙, 재귀적 모델 발동, 계산 과정 표시 형식 |
 | `references/writing-style.md` | 답변·문서 작성 스타일 |
 | `references/distribution-chart.md` | 시나리오 분포도 사양 |
+| `references/opinion-filter.md` | 외부 투자의견 필터 (근거·변경 조건·새 지표·논리) |
 | `references/concept-charts.md` | 개념도 형태·규칙 (분석 문서에 기본 2~4장) |
 | `templates/concept-chart.js` | 개념도 렌더러 `conceptChart(svg, spec)` |
 | `templates/dcf-distribution.html` | 분포도 단독 컴포넌트 (`data` JSON만 바꿔 사용) |

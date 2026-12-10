@@ -82,6 +82,7 @@ m    = 1 / (1 + φ − ψ)          φ: 감쇠(가격 ↑ → 금리·통화 ↑
 
 ## 6. 출력물
 
+- 외부 의견(애널리스트·동료)을 반영할 때는 `references/opinion-filter.md`의 네 질문으로 거르고, 주장 대신 지표를 등록한다.
 - 가설 검토·시나리오 문서에는 개념도 2~4장을 기본으로 넣는다. 형태와 규칙은 `references/concept-charts.md`, 렌더러는 `templates/concept-chart.js`.
 
 - 대화 답변: `references/writing-style.md`를 따른다.

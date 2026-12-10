@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>파인튜닝 시대 메모리 검토</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="파인튜닝 시대 가설을 AI 인프라 투자 사이클과 코스피 사이클 DCF에 적용한 연역 검토 문서. 지능과 경제적 효용의 괴리, 인프라 투자 사이클, HBM 비중 경로, 사용량 경로를 개념도로 그리고 인과 사슬, 하위 가설 확률, DCF 영향, 반증 조건 표를 담았다. 포퍼식 투자 가설 리뷰, 리서치 메모 형식.">
+<meta name="claude:search" content="파인튜닝 시대 가설을 AI 인프라 투자 사이클과 코스피 사이클 DCF에 적용한 연역 검토 문서. 지능과 경제적 효용의 괴리, 인프라 투자 사이클, HBM 비중 경로, 사용량 경로를 개념도로 그리고 인과 사슬, 하위 가설 확률, DCF 영향, 반증 조건 표, LTA 해지 문턱과 미지 수요(휴머노이드) 개념도를 담았다. 포퍼식 투자 가설 리뷰, 리서치 메모 형식.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -184,6 +184,34 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </div>
 </div></section>
 
+<section class="band" style="padding-top:0" id="update-1210"><div class="wrap">
+  <h2>업데이트 (12/10): 주장은 확률을 바꾸지 않는다. 선행지표가 바꾼다</h2>
+  <p class="sub">이번 주에 들은 세 주장을 같은 기준으로 걸렀다. 근거가 무엇인가, 무엇을 보면 바뀌는가, 내가 안 보던 지표가 있는가, 그 지표가 논리적으로 맞는가.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>주장</th><th>근거·메커니즘</th><th>판정 지표</th><th>새 지표인가</th><th>논리 판정</th></tr></thead>
+    <tbody>
+      <tr><td data-l="주장"><b>LTA도 가격 30% 빠지면 해지·위약금 후 재계약이 이득</b><br><span class="src">KB증권 리서치(채권 애널)</span></td><td data-l="근거">해지 이득 = (계약가 − 현물가) × 잔여 물량. 이 값이 위약금 + 몰수 선수금보다 크면 고객은 해지한다</td><td data-l="지표">현물 − 고정거래가 괴리, 하이닉스 계약부채(선수금) 증감, LTA 위약금 조건 공시</td><td data-l="새 지표">예</td><td data-l="판정">타당. 단 문턱이 30%인지는 위약금·선수금 크기에 달림. 지금 확정 불가</td></tr>
+      <tr><td data-l="주장"><b>가격 상승이 수요로 번진 게 아니다 (공급발)</b><br><span class="src">대화</span></td><td data-l="근거">아직 가격 해석이다. 수요발이면 가격과 비트 출하가 같이 오르고 고객 재고가 준다. 공급발·이중발주면 출하는 정체되고 고객 재고가 쌓인다</td><td data-l="지표">D램 비트 출하 YoY, 고객사(서버·PC·모바일) 재고일수</td><td data-l="새 지표">예</td><td data-l="판정">판정 불가. 고객 재고가 결정 지표</td></tr>
+      <tr><td data-l="주장"><b>휴머노이드가 반도체를 먹는 하마라면 컨센은 다시 짜인다</b><br><span class="src">내 전제: 전선을 깔 때 전구만 있었다</span></td><td data-l="근거">컨센서스는 알려진 용도만 외삽한다. 인프라 위에 올라올 용도는 아직 이름이 없다</td><td data-l="지표">엣지·온디바이스 AI 기기의 LPDDR 탑재량, 휴머노이드 양산 대수</td><td data-l="새 지표">예</td><td data-l="판정">타당하지만 반증 불가능한 형태. 확률 근거로 쓰지 않고, 컨센을 상한으로도 쓰지 않는 근거로만 쓴다</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>LTA는 하방을 막는 게 아니라 늦춘다</h3>
+      <div class="lg" id="lgE"></div>
+      <div class="fig"><svg id="cE" role="img" aria-label="LTA 해지 문턱 개념도"></svg></div>
+      <p class="cap">가설에 따른 개념도이며 실제 관측 데이터는 아님. 선수금이 클수록 문턱이 오른쪽으로 밀린다. 문턱을 넘으면 현물 하락이 계약가로 한꺼번에 전이된다(BNK 2027 하반기 재고조정 경로와 정합).</p>
+    </div>
+    <div class="panel">
+      <h3>컨센서스는 전구만 센다</h3>
+      <div class="lg" id="lgF"></div>
+      <div class="fig"><svg id="cF" role="img" aria-label="알려진 수요와 미지의 수요 개념도"></svg></div>
+      <p class="cap">가설에 따른 개념도이며 실제 관측 데이터는 아님. 미지의 수요는 0일 수도 있다. 휴머노이드는 온디바이스 추론이라 LPDDR·범용 비트를 늘린다: 총수요(C)에는 상방, HBM 지대 희석(D)과는 같은 방향.</p>
+    </div>
+  </div>
+  <p style="margin-top:14px"><b>정리.</b> 세 주장 모두 확률을 바꾸지 않는다. 관찰이 아니라 주장이기 때문이다. 바뀐 것은 지표 목록이다. 두 주장이 결합하는 경로가 가장 위험하다: 공급발 가격 상승(고객 재고 증가)이 확인된 상태에서 현물이 문턱을 넘으면 LTA 해지가 연쇄로 나온다. 이 조합은 계산기의 BNK 시나리오 확률(10%)을 올리는 조건으로 등록한다. 휴머노이드 같은 미지 수요는 파인튜닝 가설과 충돌하지 않는다. 둘 다 HBM에서 범용·엣지로의 믹스 이동을 가리킨다.</p>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>반증 프로토콜: 내가 사전에 정한 하향 조건</h2>
   <div class="scroll" style="margin-top:12px"><table class="stack">
@@ -193,6 +221,8 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <tr><td data-l="대상">기업용 AI 서버 매출 증가율 대 하이퍼스케일러 CAPEX 증가율</td><td data-l="예상">2027년 하반기부터 기업용이 더 빠름</td><td data-l="하향">2027년 4분기까지 더 느림 → B 55 → 40%</td></tr>
       <tr><td data-l="대상">프론티어 랩 기업 매출 중 규제 산업 비중</td><td data-l="예상">증가율이 비규제보다 낮음</td><td data-l="하향">같은 속도로 성장 → A 70 → 50%</td></tr>
       <tr><td data-l="대상">HBM 대 DDR5 비트당 가격 배수</td><td data-l="예상">2028년 축소</td><td data-l="하향">유지 또는 확대 → D 하향</td></tr>
+      <tr><td data-l="대상"><b>현물 − 고정거래가 괴리 · 하이닉스 계약부채</b></td><td data-l="예상">괴리가 위약금률 안쪽, 선수금 유지</td><td data-l="하향">괴리 −30% 이하 + 계약부채 감소 → BNK 시나리오 10 → 20%</td></tr>
+      <tr><td data-l="대상">고객사 D램 재고일수 + 비트 출하 YoY</td><td data-l="예상">출하↑ 재고↓ (수요발)</td><td data-l="하향">출하 정체 + 재고↑ 2분기 연속 → 이중발주로 판정</td></tr>
       <tr><td data-l="대상">국가 리전·전용망 배치 프론티어 계약</td><td data-l="예상">파인튜닝보다 느림</td><td data-l="하향">대세가 되면 → B 40% 이하</td></tr>
     </tbody>
   </table></div>
@@ -328,7 +358,7 @@ conceptChart($('cB'), {uid:'B', legend:$('lgB'), ylabel:'규모',
   series:[{id:'g',pts:[[0,.04],[.2,.12],[.4,.24],[.6,.38],[.8,.54],[1,.7]],color:green,label:'AI의 실제\n경제활동 적용'},
           {id:'b',pts:[[0,.12],[.15,.3],[.3,.6],[.4,.74],[.5,.62],[.62,.4],[.75,.3],[.88,.32],[1,.37]],color:blue,label:'신규 AI\n인프라 투자'},
           {id:'o',pts:[[0,.06],[.2,.16],[.35,.32],[.5,.55],[.62,.7],[.72,.74],[.85,.69],[1,.6]],color:orange,dash:'7 6',label:'설치 인프라의\n가용 공급능력'}],
-  bands:[{lo:'g',hi:'o',from:.42,to:.9,label:'유휴 공급능력',lx:.8}]});
+  bands:[{lo:'g',hi:'o',from:.42,to:.9,label:'유휴 공급능력',lx:.68}]});
 conceptChart($('cC'), {uid:'C', legend:$('lgC'), ylabel:'HBM 비중',
   xticks:[[0,'2025'],[.17,'2026'],[.33,'2027'],[.5,'2028'],[.67,'2029'],[.83,'2030'],[1,'2031']],
   vlines:[{x:.5,label:'판정: 2028년 4분기'}],
@@ -341,6 +371,18 @@ conceptChart($('cD'), {uid:'D', legend:$('lgD'), xlabel:'모델 성능 →', yla
   series:[{id:'j',pts:[[0,.05],[.3,.12],[.5,.24],[.7,.46],[.85,.68],[1,.95]],color:blue,label:'비규제: 코딩·\n소비자 (제번스)'},
           {id:'r',pts:[[0,.05],[.28,.09],[.34,.19],[.5,.2],[.56,.31],[.72,.32],[.78,.43],[1,.45]],color:green,label:'규제 산업:\n승인 단위 계단'}],
   notes:[{x:.36,y:.27,text:'감사·승인 통과'}]});
+conceptChart($('cE'), {uid:'E', legend:$('lgE'), xlabel:'현물가 하락폭 →', ylabel:'금액',
+  xticks:[[0,'0%'],[.25,'−10%'],[.5,'−20%'],[.75,'−30%'],[1,'−40%']],
+  shade:[{from:.75,to:1,label:'해지가 이득'}], vlines:[{x:.75,label:'KB 문턱 −30%'}],
+  series:[{id:'g',pts:[[0,0],[1,.9]],color:blue,label:'해지 이득\n(가격차×잔여물량)'},
+          {id:'p',pts:[[0,.675],[1,.675]],color:green,label:'위약금'},
+          {id:'q',pts:[[0,.86],[1,.86]],color:orange,dash:'7 6',label:'위약금+\n선수금 몰수'}]});
+conceptChart($('cF'), {uid:'F', legend:$('lgF'), ylabel:'메모리 수요',
+  xticks:[[0,'2024'],[.2,'2026'],[.4,'2028'],[.6,'2030'],[.8,'2032'],[1,'2034']],
+  series:[{id:'c',pts:[[0,.1],[.3,.35],[.5,.47],[.7,.54],[1,.58]],color:'var(--mute)',dash:'4 5',label:'컨센서스\n(알려진 용도 외삽)'},
+          {id:'k',pts:[[0,.1],[.3,.36],[.5,.5],[.7,.58],[1,.66]],color:green,label:'알려진 수요\n(LLM·전구)'},
+          {id:'u',pts:[[0,.1],[.3,.36],[.5,.52],[.7,.7],[1,.95]],color:blue,label:'미지 수요 포함\n(휴머노이드·엣지)'}],
+  bands:[{lo:'k',hi:'u',from:.45,to:1,label:'컨센이 못 담는 영역',lx:.8}]});
 }
 </script>
 

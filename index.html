@@ -270,6 +270,11 @@ code.f b { color: var(--ink); }
     { "name": "하이퍼스케일러 2028 CAPEX 증가율 (%)", "value": null, "op": "<", "th": 0, "dir": "down", "note": "반증 신호 ③" },
     { "name": "D램 고정거래가 전분기 대비 (%)", "value": 12, "op": "<", "th": 0, "dir": "down", "note": "트렌드포스 4Q26 범용 D램 +10~15% 전망. 현물은 11월 약세" },
     { "name": "반도체 초과이익 유효기간 (년)", "value": 1.4, "op": "<", "th": 2, "dir": "up", "note": "짧을수록 비관이 가격에 반영됨 (데일리안)" },
+    { "name": "D램 현물 − 고정거래가 괴리 (%)", "value": null, "op": "<=", "th": -30, "dir": "down", "note": "KB 리서치: 30% 하락이면 LTA 해지·위약금 후 재계약이 이득. 문턱은 위약금·선수금 크기에 달림" },
+    { "name": "SK하이닉스 계약부채(선수금) 전분기 대비 (조원)", "value": null, "op": "<", "th": 0, "dir": "down", "note": "선수금이 줄면 LTA 결속력 약화 → 해지 문턱이 낮아짐" },
+    { "name": "고객사 D램 재고일수 증감 (주, 2분기 연속)", "value": null, "op": ">", "th": 0, "dir": "down", "note": "가격↑ + 고객 재고↑ = 공급발·이중발주. 수요발이면 재고↓. 위 괴리와 동시 발생 시 BNK 확률 상향" },
+    { "name": "D램 비트 출하 증가율 YoY (%)", "value": null, "op": "<", "th": 10, "dir": "down", "note": "가격만 오르고 출하가 정체되면 수요가 아니라 공급 제약. 기준값은 판단값" },
+    { "name": "엣지·온디바이스 AI 기기 LPDDR 탑재량 증가율 (%)", "value": null, "op": ">=", "th": 30, "dir": "up", "note": "미지 수요(휴머노이드 등) 신호. 컨센서스가 외삽하지 않는 영역. 기준값은 판단값" },
     { "name": "국고채 10년 (%)", "value": 4.00, "op": ">=", "th": 4.5, "dir": "down", "note": "할인율 상승. 금리 계산기 상방 극단 4.50" },
     { "name": "코어위브 CDS 프리미엄 (bp)", "value": 1150, "op": ">=", "th": 1000, "dir": "down", "note": "BNK 리포트 Fig.6 차트 판독 근사값(10~11월). AI 신용 위험의 선행 신호" },
     { "name": "미국 하이일드 스프레드 (bp)", "value": null, "op": ">=", "th": 500, "dir": "down", "note": "신용위험 → AI 부채 디그로싱 시나리오의 1단계 신호" },
@@ -547,7 +552,7 @@ code.f b { color: var(--ink); }
 <script>
 (function () {
   "use strict";
-  var STORE = "kospi-cycle-dcf-v6";
+  var STORE = "kospi-cycle-dcf-v7";
   var YEARS = [2027, 2028, 2029, 2030, 2031];
   var DEFAULT = JSON.parse(document.getElementById("config").textContent);
   var state = load() || clone(DEFAULT);
