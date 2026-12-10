@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>파인튜닝 시대 메모리 검토</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="파인튜닝 시대 가설을 AI 인프라 투자 사이클과 코스피 사이클 DCF에 적용한 연역 검토 문서. 지능과 경제적 효용의 괴리, 인프라 투자 사이클, HBM 비중 경로, 사용량 경로를 개념도로 그리고 인과 사슬, 하위 가설 확률, DCF 영향, 반증 조건 표를 담았다. 포퍼식 투자 가설 리뷰, 리서치 메모 형식.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 리서치 검토 문서, 결론 먼저
+   IDEA 증권사 리서치 메모: 판정이 여백에 찍힌 괘선 표와 개념도
+   PICTURE 첫 화면에 개념도 두 장(지능-효용 괴리, 인프라 투자 사이클)
+   COLOUR stone 바탕, 흰 패널, 검정 잉크, brick 강조 / 곡선은 파랑·초록·주황
+   TYPE Schibsted Grotesk + Noto Sans KR
+   LAYOUT 노트북: 제목·결론 왼쪽, 핵심 수치 오른쪽, 아래 차트 2열 / 폰: 한 열 */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#201e1b);--ink:light-dark(#161514,#ece8e2);--mute:light-dark(#5d5a55,#a39e96);--rule:light-dark(#d3cec6,#3a3631);--brick:light-dark(#c8371e,#ff6a4d);--c-blue:light-dark(#2c64c8,#6f9cf0);--c-green:light-dark(#2a8f55,#5ec98a);--c-orange:light-dark(#d9801a,#f2a54a);--band:light-dark(#efe1c2,#4b4231);--shade:light-dark(rgba(22,21,20,.06),rgba(236,232,226,.07));--up:light-dark(#d1352b,#ff6b5e);--dn:light-dark(#2a62c9,#6c9cf2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(21px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--mute);margin-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.q{border-left:3px solid var(--brick);padding:6px 0 6px 14px;font-weight:600;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--panel);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.dn{color:var(--dn)}.up{color:var(--up)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:18px 18px 12px}
+.fig{position:relative;height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cl{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.cl.b{font-weight:600}.cl.m{fill:var(--mute)}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:6px 0 4px}
+.lg i{display:inline-block;width:22px;vertical-align:middle;margin-right:6px}
+.chain{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:16px}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--rule);padding:10px 12px}
+.st .n{font-weight:700;font-size:18px}
+.st em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.st.key{border:2px solid var(--brick)}
+.st.key em{color:var(--brick);font-weight:700}
+.arw{height:16px;margin-left:28px;border-left:2px solid var(--rule)}
+.wall{margin:4px 0;padding:8px 12px;background:repeating-linear-gradient(135deg,var(--shade) 0 6px,transparent 6px 12px);border:1px dashed var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hyp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.h{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.h .pb{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.h .pb div{flex:1;height:8px;background:var(--shade)}
+.h .pb div i{display:block;height:100%;background:var(--ink)}
+.h .pb b{font-size:22px;white-space:nowrap}
+.h dl{margin:0;font-size:14px}
+.h dt{font-weight:600;margin-top:6px}
+.h dd{margin:0;color:var(--ink)}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.bar{position:relative;height:22px}
+.bar i{position:absolute;top:0;bottom:0}
+.bar .z{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink)}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.verdict{margin-top:18px;padding:16px 18px;background:var(--panel);border:2px solid var(--ink)}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:860px){.top,.chain,.grid2{grid-template-columns:minmax(0,1fr)}.fig{height:300px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none;max-width:40%}.row{grid-template-columns:minmax(0,1fr) 5.5em}.row .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>파인튜닝 시대는 메모리 총수요보다 HBM 지대를 깎는다</h1>
+      <p>법·제도 마찰이 규제 산업에서 프론티어 모델 도입을 늦춘다는 전제는 성립 가능성이 높다(70%). 그러나 투자 사이클에서의 의미는 컴퓨트 총수요 둔화(35%, 증거 부족)가 아니다. 수요가 하이퍼스케일러 클러스터에서 기업 내부·국가 클라우드로, HBM에서 범용 D램·SSD로 옮겨 가는 것이다.</p>
+      <p class="q">검증 질문: 제도 마찰이 컴퓨트 총량을 줄이는가, 아니면 한국 메모리가 지대를 받던 HBM 비중만 줄이는가?</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>확률가중 적정 코스피</span><b>6,507pt</b><span class="dn">베이스 대비 −312pt</span></div>
+      <div class="kpi"><span>베이스 (컨센서스 경로)</span><b>6,819pt</b><span>5,494조</span></div>
+      <div class="kpi"><span>가설 단독 효과</span><b class="dn">−326 ~ −853</b><span>정상 이익·추정 기간 경로</span></div>
+      <div class="kpi"><span>단일 핵심 지표</span><b style="font-size:20px;white-space:normal">HBM의 D램 매출 비중</b><span>2028년 4분기 판정</span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>지능은 계속 오르지만 효용은 제도에서 멈춘다</h3>
+      <div class="lg" id="lgA"></div>
+      <div class="fig"><svg id="cA" role="img" aria-label="기술적 지능과 실현된 경제적 효용의 괴리 개념도"></svg></div>
+      <p class="cap">가설에 따른 개념도이며 실제 관측 데이터는 아님.</p>
+    </div>
+    <div class="panel">
+      <h3>투자는 먼저 꺾이고, 공급능력은 늦게 정점에 온다</h3>
+      <div class="lg" id="lgB"></div>
+      <div class="fig"><svg id="cB" role="img" aria-label="AI 인프라 투자 사이클 개념도"></svg></div>
+      <p class="cap">투자 피크 이후에도 공급능력이 시차를 두고 확대되는 가상 시나리오. 연도는 가정.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>인과 사슬: 화살표 하나하나가 독립 가설이고, 핵심은 ③과 ⑤다</h2>
+  <div class="chain">
+    <div>
+      <div class="st"><span class="n">①</span><span>프론티어 성능 향상</span><em></em></div>
+      <div class="wall">차단막: 책임 소재 · 데이터 주권 · 감사 가능성 · 저작권 · 고용 규제</div>
+      <div class="st"><span class="n">②</span><span>규제 산업에서 프론티어 API 확대 지연</span><em>가설 A</em></div><div class="arw"></div>
+      <div class="st key"><span class="n">③</span><span>통제 가능한 모델 선택: 파인튜닝·소형·자체 호스팅</span><em>B ★핵심 1</em></div><div class="arw"></div>
+      <div class="st"><span class="n">④</span><span>컴퓨트 수요 증가율 둔화 또는 이동</span><em>가설 C</em></div><div class="arw"></div>
+      <div class="st key"><span class="n">⑤</span><span>메모리 믹스 변화: HBM↓ 범용 D램·SSD↑</span><em>D ★핵심 2</em></div><div class="arw"></div>
+      <div class="st"><span class="n">⑥</span><span>하이퍼스케일러 CAPEX 둔화가 앞당겨짐</span><em>가설 E</em></div><div class="arw"></div>
+      <div class="st"><span class="n">⑦</span><span>장기 이익률 프리미엄 훼손 → 반도체 정상 이익↓</span><em>DCF 터미널</em></div>
+    </div>
+    <div>
+      <h3>숨은 전제 1 · 부분에서 전체로 (②→④)</h3>
+      <p>제도 압력은 금융·의료·공공·법률에 걸린다. 토큰을 가장 많이 쓰는 곳은 규제가 약한 코딩 에이전트와 소비자 서비스다. ②가 성립해도 총사용량 둔화로 바로 이어지지 않는다.</p>
+      <h3>숨은 전제 2 · 경쟁 경로 (②→③)</h3>
+      <p>규제 회피 수단은 파인튜닝만이 아니다. 프론티어 모델을 국가 리전 클라우드나 고객 전용망(VPC)에 배치해도 요건을 충족한다. 이 경로라면 대형 모델과 HBM 수요가 유지된다. 가설을 가장 위협하는 대안이다.</p>
+      <h3>증거 판정</h3>
+      <p>지금 증거는 B 쪽으로 기울지만 질이 낮다. 국가 리전 배치와 구별되는 증거는 아직 없다.</p>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table class="stack">
+    <thead><tr><th>관찰</th><th>가설 영향</th><th>경쟁 설명 구별</th></tr></thead>
+    <tbody>
+      <tr><td data-l="관찰">EU AI법 고위험 의무 연기: 독립형 2027.12, 내장형 2028.8 (5월 잠정 합의)</td><td data-l="영향">A 약화: 마찰 시점이 뒤로 감</td><td data-l="구별">구별함. 단기 마찰은 예상보다 작음</td></tr>
+      <tr><td data-l="관찰">Atos: 파인튜닝 소형 모델이 특정 업무에서 프론티어 이상 (Red Hat)</td><td data-l="영향">B 지지</td><td data-l="구별">못 함. 공급사의 단일 사례</td></tr>
+      <tr><td data-l="관찰">기업용 소형 모델 파인튜닝 시장 62억 달러(2025) → 1,423억 달러(2034) 전망</td><td data-l="영향">B 지지</td><td data-l="구별">못 함. 상업 리서치 전망</td></tr>
+      <tr><td data-l="관찰">BofA 설문: 52%가 6개월 내 하이퍼스케일러 CAPEX 삭감 예상</td><td data-l="영향">E 지지</td><td data-l="구별">못 함. 신용·ROI 우려와 섞임</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>하위 가설: 한국 메모리에 가까울수록 보수적으로 본다</h2>
+  <div class="hyp" id="hyp"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>갈림길은 2028년 HBM 비중에서 판정된다</h2>
+  <div class="grid2" style="margin-top:12px">
+    <div class="panel">
+      <h3>HBM의 D램 매출 비중: 두 경로</h3>
+      <div class="lg" id="lgC"></div>
+      <div class="fig"><svg id="cC" role="img" aria-label="HBM 비중 경로 개념도"></svg></div>
+      <p class="cap">가설에 따른 개념도이며 실제 관측 데이터는 아님. 갈라진 폭이 정상 이익 100조 → 65~75조 경로에 해당.</p>
+    </div>
+    <div class="panel">
+      <h3>사용량: 비규제는 제번스, 규제 산업은 승인 단위 계단</h3>
+      <div class="lg" id="lgD"></div>
+      <div class="fig"><svg id="cD" role="img" aria-label="사용량 경로 개념도"></svg></div>
+      <p class="cap">가설에 따른 개념도이며 실제 관측 데이터는 아님. 총사용량은 두 곡선의 가중합이라 계단이 있어도 줄지 않는다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid2" style="margin-top:0">
+    <div class="panel">
+      <h2>DCF: 2027~28년 이익은 그대로, 터미널만 움직인다</h2>
+      <p class="sub" style="margin:0">베이스 6,819pt 대비 적정 코스피 변화</p>
+      <div class="rows" id="dcf"></div>
+      <p class="cap">r = 10%, PER 10배, 비반도체 300조 고정. BNK 시나리오(5,084pt)보다 충격이 작다. 중국 범용 D램 시나리오와 결합할 때 같은 방향으로 증폭된다.</p>
+    </div>
+    <div class="panel">
+      <h2>확률분포: 가중 6,507pt</h2>
+      <p class="sub" style="margin:0">반도체 정상 이익 경로별 주관 확률</p>
+      <div class="rows" id="dist"></div>
+      <p class="cap">베이스를 바꿀 근거는 되지만 새 하방 시나리오의 근거는 아직 약하다. 베이스 반도체 정상 이익을 100조 → 약 85조로 낮추는 정도가 적절하다고 본다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>반증 프로토콜: 내가 사전에 정한 하향 조건</h2>
+  <div class="scroll" style="margin-top:12px"><table class="stack">
+    <thead><tr><th>검증 대상</th><th>가설이 맞다면</th><th>하향 조건</th></tr></thead>
+    <tbody>
+      <tr><td data-l="대상"><b>HBM의 D램 매출 비중 (하이닉스, 분기)</b></td><td data-l="예상">2028년 정체 또는 하락</td><td data-l="하향">2028년 4분기까지 계속 상승 → D 50 → 30%</td></tr>
+      <tr><td data-l="대상">기업용 AI 서버 매출 증가율 대 하이퍼스케일러 CAPEX 증가율</td><td data-l="예상">2027년 하반기부터 기업용이 더 빠름</td><td data-l="하향">2027년 4분기까지 더 느림 → B 55 → 40%</td></tr>
+      <tr><td data-l="대상">프론티어 랩 기업 매출 중 규제 산업 비중</td><td data-l="예상">증가율이 비규제보다 낮음</td><td data-l="하향">같은 속도로 성장 → A 70 → 50%</td></tr>
+      <tr><td data-l="대상">HBM 대 DDR5 비트당 가격 배수</td><td data-l="예상">2028년 축소</td><td data-l="하향">유지 또는 확대 → D 하향</td></tr>
+      <tr><td data-l="대상">국가 리전·전용망 배치 프론티어 계약</td><td data-l="예상">파인튜닝보다 느림</td><td data-l="하향">대세가 되면 → B 40% 이하</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">HBM 비중이 단일 핵심 지표인 이유: 한국 메모리 밸류에이션이 이 가설에 반응하는 경로가 총수요가 아니라 HBM 지대이기 때문이다. 2028년에도 오르면 제번스 경로가 우세하고 한국 메모리에는 중립이다. 꺾이면 D와 중국 시나리오 확률을 함께 올린다.</p>
+
+  <div class="verdict">
+    <h2>최종 판단: 장기 가정을 소폭 내린다</h2>
+    <div class="rows" id="fin"></div>
+    <p style="margin-top:12px">가설들은 서로 의존하므로 확률을 곱하지 않는다. <b>중심 가설</b>: 파인튜닝 시대는 메모리 총수요를 줄이기보다 HBM 지대를 범용 D램으로 희석한다. <b>상향 조건</b>: 2028년 HBM 비중이 꺾이고 중국 범용 D램 점유율이 동시에 오르면 하방 시나리오로 격상한다.</p>
+    <p class="cap">검증하지 않은 것: 기업용 서버의 메모리 구성(HBM 대 GDDR), 국가 리전 배치 채택률, 미국 규제 경로, 오픈웨이트 성능 추세.</p>
+    <p style="margin:10px 0 0;font-weight:600">좋은 투자는 자신이 틀렸다는 사실을 시장보다 먼저 발견하도록 설계된 투자다.</p>
+  </div>
+  <p class="src" style="margin-top:18px">출처: <a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/">Gibson Dunn, EU AI Act Omnibus</a> · <a href="https://cms.law/en/gbr/publication/the-eu-s-digital-omnibus-on-ai-what-the-provisional-agreement-really-changes">CMS, Digital Omnibus on AI</a> · <a href="https://www.redhat.com/en/blog/how-atos-uses-red-hat-ai-build-smaller-specialized-models-sovereign-ai">Red Hat, Atos 사례</a> · <a href="https://marketintelo.com/report/small-language-models-fine-tuning-for-enterprise-market/amp">Marketintelo, SLM 파인튜닝 시장</a> · <a href="https://fortune.com/2026/11/17/ai-bubble-popping-bofa-fund-manager-survey-largest-cut-since-2006/">Fortune, BofA 설문 (11/17)</a> · 코스피 수치는 <a href="../../">사이클 분리 DCF 계산기</a> 베이스 설정 기준.</p>
+</div></section>
+
+<script>
+/* conceptChart(svg, spec) — 가설 개념도(정성 곡선) 렌더러. 의존성 없음.
+   좌표는 모두 0..1 정규화. 곡선은 단조 3차 보간(Fritsch–Carlson)이라 점 사이에서 튀지 않는다.
+   spec = {
+     series:[{id, pts:[[x,y]...], color, dash, width, label}],
+     bands:[{lo:id|pts, hi:id|pts, from, to, fill, label, lx, ly}],   // 두 곡선 사이 채움
+     shade:[{from, to, label}],          // 세로 음영 구간
+     phases:[{from, to, label}],         // 상단 국면 이름 + 경계 점선
+     vlines:[{x, label}],                // 세로 점선 + 상단 라벨
+     notes:[{x, y, text, anchor}],       // 자유 주석
+     xticks:[[x,label]], xlabel, ylabel,
+     legend: HTMLElement                 // 좁은 화면(W<560)에서 끝라벨 대신 보이는 범례
+   } */
+function conceptChart(svg, spec){
+  const mono = pts => {
+    const n = pts.length, x = pts.map(p => p[0]), y = pts.map(p => p[1]), d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d[i] = (y[i+1] - y[i]) / (x[i+1] - x[i]);
+    m[0] = d[0]; m[n-1] = d[n-2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i-1] * d[i] <= 0 ? 0 : (d[i-1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) {
+      if (d[i] === 0) { m[i] = m[i+1] = 0; continue; }
+      const a = m[i] / d[i], b = m[i+1] / d[i], s = a*a + b*b;
+      if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t*a*d[i]; m[i+1] = t*b*d[i]; }
+    }
+    return X => {
+      if (X <= x[0]) return y[0];
+      if (X >= x[n-1]) return y[n-1];
+      let i = 0; while (X > x[i+1]) i++;
+      const h = x[i+1] - x[i], t = (X - x[i]) / h, t2 = t*t, t3 = t2*t;
+      return (2*t3 - 3*t2 + 1)*y[i] + (t3 - 2*t2 + t)*h*m[i] + (-2*t3 + 3*t2)*y[i+1] + (t3 - t2)*h*m[i+1];
+    };
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const S = (spec.series || []).map(s => ({...s, f: mono(s.pts), a: s.pts[0][0], b: s.pts[s.pts.length-1][0]}));
+  const fn = k => typeof k === 'string' ? S.find(s => s.id === k).f : mono(k);
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const wide = W >= 560;
+    if (spec.legend) spec.legend.hidden = wide;
+    const m = {l: spec.ylabel ? 30 : 12, r: wide ? 150 : 12, t: (spec.phases || spec.vlines) ? 34 : 14, b: spec.xticks ? 44 : 30};
+    const X = u => m.l + u * (W - m.l - m.r), Y = v => H - m.b - v * (H - m.t - m.b);
+    const path = (f, a, b, n = 80) => { let p = ''; for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; p += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(f(u)).toFixed(1); } return p; };
+    let o = '<defs><marker id="ar' + spec.uid + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker></defs>';
+    (spec.shade || []).forEach(z => {
+      o += `<rect x="${X(z.from)}" y="${m.t}" width="${X(z.to) - X(z.from)}" height="${H - m.t - m.b}" fill="var(--shade)"/>`;
+      if (z.label) o += `<text x="${(X(z.from) + X(z.to)) / 2}" y="${m.t + 18}" text-anchor="middle" class="cl">${esc(z.label)}</text>`;
+    });
+    (spec.bands || []).forEach(bd => {
+      const lo = fn(bd.lo), hi = fn(bd.hi), n = 60; let p = '';
+      for (let i = 0; i <= n; i++) { const u = bd.from + (bd.to - bd.from) * i / n; p += (i ? 'L' : 'M') + X(u) + ',' + Y(hi(u)); }
+      for (let i = n; i >= 0; i--) { const u = bd.from + (bd.to - bd.from) * i / n; p += 'L' + X(u) + ',' + Y(lo(u)); }
+      o += `<path d="${p}Z" fill="${bd.fill || 'var(--band)'}" opacity=".9"/>`;
+      if (bd.label) { const lx = bd.lx ?? (bd.from + bd.to) / 2, ly = bd.ly ?? (lo(lx) + hi(lx)) / 2; o += `<text x="${X(lx)}" y="${Y(ly) + 5}" text-anchor="middle" class="cl b">${esc(bd.label)}</text>`; }
+    });
+    (spec.phases || []).forEach((p, i) => {
+      if (i) o += `<line x1="${X(p.from)}" x2="${X(p.from)}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+      o += `<text x="${(X(p.from) + X(p.to)) / 2}" y="${m.t - 14}" text-anchor="middle" class="cl b">${esc(wide || !p.short ? p.label : p.short)}</text>`;
+    });
+    (spec.vlines || []).forEach(v => {
+      o += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+      if (v.label) o += `<text x="${X(v.x)}" y="${m.t - 12}" text-anchor="middle" class="cl b">${esc(v.label)}</text>`;
+    });
+    S.forEach(s => o += `<path d="${path(s.f, s.a, s.b)}" fill="none" stroke="${s.color}" stroke-width="${s.width || 3}" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="' + s.dash + '"' : ''}/>`);
+    o += `<line x1="${m.l}" y1="${H - m.b}" x2="${W - m.r + (wide ? 8 : 0)}" y2="${H - m.b}" stroke="var(--mute)" marker-end="url(#ar${spec.uid})"/>`;
+    o += `<line x1="${m.l}" y1="${H - m.b}" x2="${m.l}" y2="${m.t - 8}" stroke="var(--mute)" marker-end="url(#ar${spec.uid})"/>`;
+    (spec.xticks || []).forEach(([u, t], i) => { if (wide || i % 2 === 0 || spec.xticks.length < 5) o += `<text x="${X(u)}" y="${H - m.b + 18}" text-anchor="middle" class="cl m">${esc(t)}</text>`; });
+    if (spec.xlabel) o += `<text x="${W - m.r}" y="${H - 6}" text-anchor="end" class="cl m">${esc(spec.xlabel)}</text>`;
+    if (spec.ylabel) o += `<text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle" class="cl m">${esc(spec.ylabel)}</text>`;
+    (spec.notes || []).forEach(nn => o += `<text x="${X(nn.x)}" y="${Y(nn.y)}" text-anchor="${nn.anchor || 'start'}" class="cl m">${esc(nn.text)}</text>`);
+    if (wide) {
+      const L = S.filter(s => s.label).map(s => ({s, y: Y(s.f(s.b)), x: X(s.b)})).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < L.length; i++) if (L[i].y - L[i-1].y < 34) L[i].y = L[i-1].y + 34;
+      L.forEach(l => {
+        const words = String(l.s.label).split('\n');
+        o += `<text x="${l.x + 10}" y="${l.y + 4 - (words.length - 1) * 8}" class="cl b" style="fill:${l.s.color}">` + words.map((w, i) => `<tspan x="${l.x + 10}" dy="${i ? 16 : 0}">${esc(w)}</tspan>`).join('') + '</text>';
+      });
+    }
+    svg.innerHTML = o;
+  };
+  if (spec.legend) spec.legend.innerHTML = S.filter(s => s.label).map(s => `<span><i style="border-top:3px ${s.dash ? 'dashed' : 'solid'} ${s.color}"></i>${esc(String(s.label).replace('\n', ' '))}</span>`).join('');
+  const ro = new ResizeObserver(draw); ro.observe(svg); draw();
+}
+
+{
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ko-KR');
+const H = [
+  ['A','제도 마찰이 규제 산업 도입을 늦춘다',70,'성립 가능성 높음','2027~29년 규제 산업의 프론티어 API 사용 증가율이 비규제보다 의미 있게 낮을 확률','도입량 = 성능 효용 × (1 − 제도 마찰). 성능 2배·마찰 0.6이면 실제 도입은 0.8배. 은행의 클라우드 수용에 약 10년.','미국은 규제 완화 방향, EU는 의무 연기.'],
+  ['B','마찰이 있는 곳에서 기업이 파인튜닝을 고른다',55,'다소 우세','프론티어 API 대신 파인튜닝·소형·자체 호스팅을 택할 확률','API 비용 = 토큰 가격 + 컴플라이언스 비용 + 데이터 반출 위험. 업무가 좁고 반복적일수록 자체 구축(고정비)이 유리.','국가 리전 배치라는 경쟁 경로를 반박하지 못해 55%를 넘기지 않음.'],
+  ['C','컴퓨트·메모리 비트 총수요가 둔화한다',35,'증거 부족','파인튜닝 확산이 2028~30년 총수요 증가율을 낮출 확률','소형 모델은 토큰당 메모리가 적지만 토큰 비용이 1/10이면 사용량은 10배 이상 늘 수 있다. 파인튜닝 데이터 생성도 큰 교사 모델 추론이 필요.','총수요 둔화는 신용·CAPEX 사이클이 더 잘 설명.'],
+  ['D','D램 이익 중 HBM 비중이 정점을 지난다',50,'반반','2028~30년 HBM 이익 비중이 하락할 확률','기업용 추론 카드는 GDDR·DDR 비중이 크고, 범용은 CXMT와 경쟁. HBM이 이익의 60%·마진 2배일 때 비중 10%p 감소 → D램 이익률 약 5% 하락.','기업용 서버 메모리 구성을 실측하지 않음.'],
+  ['E','2027년 CAPEX 둔화로 먼저 나타난다',40,'열세','이 경로가 2027년 하이퍼스케일러 CAPEX 둔화로 먼저 보일 확률','파인튜닝 이동은 수년에 걸침. 2027년 CAPEX는 이미 계약된 데이터센터가 결정.','둔화가 나와도 원인이 신용·ROI면 구별하기 어려움.']
+];
+$('hyp').innerHTML = H.map(h => `<div class="h"><h3>${h[0]}. ${h[1]}</h3><div class="pb"><b>${h[2]}%</b><div><i style="width:${h[2]}%"></i></div><span>${h[3]}</span></div><dl><dt>정의</dt><dd>${h[4]}</dd><dt>메커니즘</dt><dd>${h[5]}</dd><dt>한계</dt><dd>${h[6]}</dd></dl></div>`).join('');
+
+const base = 6819, D = [['정상 이익 100 → 65조 (D)',6493],['추정 기간 3 → 2년 (E)',6325],['둘 다',5966],['정상 이익 130조 (제번스)',7099]];
+const span = 900;
+$('dcf').innerHTML = D.map(([l,v]) => { const d = v - base, w = Math.abs(d) / span * 50; return `<div class="row"><span>${l}</span><div class="bar"><span class="z" style="left:50%"></span><i style="${d<0?'right:50%':'left:50%'};width:${w}%;background:var(${d<0?'--dn':'--up'})"></i></div><span class="v">${fmt(v)} <span class="${d<0?'dn':'up'}">${d>0?'+':'−'}${fmt(Math.abs(d))}</span></span></div>`; }).join('');
+
+const P = [['제번스 우세 · 110조',35,6913],['믹스 이동 · 75조',40,6586],['믹스+중국+CAPEX 조기 · 50조, N=2',25,5812]];
+const wv = Math.round(P.reduce((s,p) => s + p[1]*p[2], 0) / 100);
+$('dist').innerHTML = P.map(([l,p,v]) => `<div class="row"><span>${l}</span><div class="bar" style="background:var(--shade)"><i style="left:0;width:${p/40*100}%;background:var(${v>base?'--up':'--dn'});opacity:${.35+p/80}"></i></div><span class="v">${p}% · ${fmt(v)}</span></div>`).join('') + `<div class="row" style="border-top:1px solid var(--rule);padding-top:8px"><b>확률가중</b><span></span><span class="v">${fmt(wv)}</span></div>`;
+
+const F = [['A 제도 마찰',70],['B 파인튜닝 선택',55],['D HBM 비중 정점',50],['E 2027 CAPEX 선행',40],['C 총수요 둔화',35]];
+$('fin').innerHTML = F.map(([l,p]) => `<div class="row"><span>${l}</span><div class="bar" style="background:var(--shade)"><i style="left:0;width:${p}%;background:${p>=50?'var(--ink)':'var(--mute)'}"></i></div><span class="v">${p}%</span></div>`).join('');
+
+const blue = 'var(--c-blue)', green = 'var(--c-green)', orange = 'var(--c-orange)';
+conceptChart($('cA'), {uid:'A', legend:$('lgA'), xlabel:'모델 성능 →', ylabel:'성능 / 경제적 효용',
+  series:[{id:'i',pts:[[0,.08],[.2,.22],[.4,.42],[.5,.53],[.6,.64],[.8,.82],[1,.95]],color:blue,label:'기술적 지능'},
+          {id:'u',pts:[[0,.08],[.2,.25],[.4,.46],[.5,.54],[.6,.58],[.8,.62],[1,.63]],color:green,label:'실현된\n경제적 효용'}],
+  shade:[{from:.5,to:1,label:'제도적 병목 구간'}],
+  bands:[{lo:'u',hi:'i',from:.5,to:1,label:'미실현 잠재가치',lx:.82}],
+  vlines:[{x:.5,label:'지능 충분성 도달'}]});
+conceptChart($('cB'), {uid:'B', legend:$('lgB'), ylabel:'규모',
+  xticks:[[0,'2023'],[.2,'2025'],[.4,'2027'],[.6,'2029'],[.8,'2031'],[1,'2033']],
+  phases:[{from:0,to:.38,label:'인프라 확장',short:'확장'},{from:.38,to:.66,label:'효율화 전환',short:'효율화'},{from:.66,to:1,label:'공급 조정',short:'조정'}],
+  series:[{id:'g',pts:[[0,.04],[.2,.12],[.4,.24],[.6,.38],[.8,.54],[1,.7]],color:green,label:'AI의 실제\n경제활동 적용'},
+          {id:'b',pts:[[0,.12],[.15,.3],[.3,.6],[.4,.74],[.5,.62],[.62,.4],[.75,.3],[.88,.32],[1,.37]],color:blue,label:'신규 AI\n인프라 투자'},
+          {id:'o',pts:[[0,.06],[.2,.16],[.35,.32],[.5,.55],[.62,.7],[.72,.74],[.85,.69],[1,.6]],color:orange,dash:'7 6',label:'설치 인프라의\n가용 공급능력'}],
+  bands:[{lo:'g',hi:'o',from:.42,to:.9,label:'유휴 공급능력',lx:.8}]});
+conceptChart($('cC'), {uid:'C', legend:$('lgC'), ylabel:'HBM 비중',
+  xticks:[[0,'2025'],[.17,'2026'],[.33,'2027'],[.5,'2028'],[.67,'2029'],[.83,'2030'],[1,'2031']],
+  vlines:[{x:.5,label:'판정: 2028년 4분기'}],
+  series:[{id:'h',pts:[[0,.3],[.17,.38]],color:'var(--ink)',width:3},
+          {id:'f',pts:[[.17,.38],[.4,.48],[.6,.55],[1,.64]],color:blue,label:'프론티어 경로\n(제번스 우세)'},
+          {id:'t',pts:[[.17,.38],[.4,.47],[.5,.48],[.7,.42],[1,.35]],color:orange,dash:'7 6',label:'파인튜닝 경로\n(믹스 이동)'}],
+  bands:[{lo:'t',hi:'f',from:.45,to:1,label:'HBM 지대 희석',lx:.8}],
+  notes:[{x:.02,y:.44,text:'현재'}]});
+conceptChart($('cD'), {uid:'D', legend:$('lgD'), xlabel:'모델 성능 →', ylabel:'사용량',
+  series:[{id:'j',pts:[[0,.05],[.3,.12],[.5,.24],[.7,.46],[.85,.68],[1,.95]],color:blue,label:'비규제: 코딩·\n소비자 (제번스)'},
+          {id:'r',pts:[[0,.05],[.28,.09],[.34,.19],[.5,.2],[.56,.31],[.72,.32],[.78,.43],[1,.45]],color:green,label:'규제 산업:\n승인 단위 계단'}],
+  notes:[{x:.36,y:.27,text:'감사·승인 통과'}]});
+}
+</script>
+
+</body>
+</html>

@@ -82,6 +82,8 @@ m    = 1 / (1 + φ − ψ)          φ: 감쇠(가격 ↑ → 금리·통화 ↑
 
 ## 6. 출력물
 
+- 가설 검토·시나리오 문서에는 개념도 2~4장을 기본으로 넣는다. 형태와 규칙은 `references/concept-charts.md`, 렌더러는 `templates/concept-chart.js`.
+
 - 대화 답변: `references/writing-style.md`를 따른다.
 - 분포도: `references/distribution-chart.md`, `templates/dcf-distribution.html`.
 - 계산기 페이지: 저장소 루트 `index.html`을 복제해 `<script type="application/json" id="config">` 블록만 바꾼다. 기본 시나리오를 바꾸면 localStorage 키(`STORE`) 버전을 올려 방문자에게 새 기본값이 보이게 한다.

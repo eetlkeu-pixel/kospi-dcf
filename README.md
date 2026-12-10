@@ -18,6 +18,10 @@ m        = 1/(1 + φ − ψ)
 
 기준일 2026-11-18. 분석 도구이며 투자 권유가 아닙니다.
 
+## 분석 문서
+
+- [`analysis/finetuning-era/`](analysis/finetuning-era/): 파인튜닝 시대 가설 연역 검토 (개념도 4장, DCF 영향, 반증 조건)
+
 ## 재사용: `skills/cycle-dcf-modeling`
 
 이 계산기를 만들며 정한 방법론·작성 스타일·분포도를 다른 작업에서도 쓸 수 있게 스킬 형태로 묶었습니다.
@@ -27,6 +31,8 @@ m        = 1/(1 + φ − ψ)
 | `SKILL.md` | 모델 구조, 작업 순서, 시나리오 규칙, 재귀적 모델 발동, 계산 과정 표시 형식 |
 | `references/writing-style.md` | 답변·문서 작성 스타일 |
 | `references/distribution-chart.md` | 시나리오 분포도 사양 |
+| `references/concept-charts.md` | 개념도 형태·규칙 (분석 문서에 기본 2~4장) |
+| `templates/concept-chart.js` | 개념도 렌더러 `conceptChart(svg, spec)` |
 | `templates/dcf-distribution.html` | 분포도 단독 컴포넌트 (`data` JSON만 바꿔 사용) |
 | `scripts/cycle_dcf.py` | 계산 엔진. `python cycle_dcf.py config.json` (설정 형식은 `index.html`의 config 블록과 동일) |
 
